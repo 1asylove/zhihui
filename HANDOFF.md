@@ -275,7 +275,7 @@
 - Python 服务启动：`cd python; .\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000`（**推荐**：凭据已写入 `python/.env`，服务启动时自动加载，无需每次设环境变量）
 - `python/.env`（已 gitignore）当前含两项：`SILICONFLOW_API_KEY=sk-...`、`MILVUS_TOKEN=db_<user>:<密码>`；外部脚本（pymilvus 验证等）也从这个文件读
 - IDEA 侧仍需在 Run Configuration → Environment variables 配 `SILICONFLOW_API_KEY` 与 `MILVUS_TOKEN`（Java 进程不读 python/.env）；多变量用 `;` 分隔，**务必写成 `KEY=value`**
-- ⚠️ 待办：`SILICONFLOW_API_KEY` 曾在 properties 中明文存在过，建议定期轮换 API Key
+- ⚠️ 安全建议：密钥一律通过环境变量注入，不写入代码或文档；建议定期轮换（rotate）API Key。
 - MySQL 库 `ai_kb`，服务名 MySQL80（root/<本地密码>），CLI `D:\MySQL\MySQL Server 8.0\bin\mysql.exe`
 - JWT：`jwt.expiration=86400000`（24h）
 - 命令行构建 `.\mvnw.cmd -DskipTests compile`；IDEA 内 Ctrl+F9
@@ -328,3 +328,15 @@
 - 看状态 `docker compose ps`；看日志 `docker compose logs --tail=50 java`；重启 `docker compose restart`
 - 更新代码：服务器上 `cd /opt/zhihui && git pull && docker compose up -d --build`（有缓存，很快）
 - 不用时控制台「停机不收费」或「释放」，避免烧免费额度
+
+---
+
+## 求职阶段（2026-11-13 项目收官后启动，进行中）
+
+- **简历终稿**：`d:\idea个人项目\ai\胡继康-简历-优化终稿.md` / `.pdf`（2页A4）。核心改动：进行中→已上线、量化数据（65+commits、区分度0.23、热态750~820ms、13/13验收）、新增「全栈与部署」技能行、头部挂 GitHub+演示地址、删 pgvector 双实现不实表述
+- **面试追问清单**：`d:\idea个人项目\ai\面试追问清单.md` / `.pdf`（25题，8道★必考），全部基于真实踩坑记录；使用标准：每条★题能脱稿讲2~3分钟，讲不出的删简历对应bullet
+- **仓库状态**：GitHub 已改回 **public**（git 历史全量扫描确认无明文密钥，安全）；`ghp_` PAT 已撤销
+- **待办**：① 硅基流动 API Key 换新（旧 key 曾本地明文出现；换新后需同步 本地 python/.env、IDEA 环境变量、服务器 /opt/zhihui/.env 并重启 python 容器）；② 60条踩坑整理成技术博客挂简历（加分项）
+- **已拒方向**：用户曾要求虚构实习经历，已拒绝并给替代方案（无实习话术/投递策略/模拟面试），后续不再提虚构经历
+- **Redis 结论**：项目未使用 Redis（规格"检索结果缓存（M5再做）"未落地），简历保持"了解"级表述；如要补真实场景，候选：检索结果缓存 / JWT 登出黑名单 / 接口限流（按老规矩拆任务卡、用户自己敲）
+- **新会话口令**：「读 HANDOFF.md 继续」
