@@ -21,13 +21,31 @@
 
 ```mermaid
 flowchart LR
-    U[浏览器 / Vue3] --> N[Nginx :80]
-    N --> J[Java 后端 Spring Boot :8080]
-    J --> DB[(MySQL 8)]
-    J --> M[(Milvus / Zilliz Cloud)]
-    J --> V[Python 向量化服务 :8000]
-    J --> A[Python Agent 服务 :8100]
-    A --> J
+    A[Vue3 前端] --> B[Nginx]
+    B --> C[Java 后端]
+    C --> D[(MySQL)]
+    C --> E[(Milvus)]
+    C --> F[Python 向量化]
+    C --> G[Python Agent]
+    G --> C
+```
+
+> 如果你的 Markdown 阅读器不支持 mermaid，请看下面的文字版。
+
+**文字版架构：**
+
+```
+浏览器 / Vue3
+    │
+    ▼
+Nginx :80
+    │
+    ▼
+Java 后端 :8080
+    ├── MySQL 8（业务 + ngram 全文检索）
+    ├── Milvus / Zilliz（向量库）
+    ├── Python 向量化服务 :8000
+    └── Python Agent 服务 :8100 ──► 回调 Java 后端
 ```
 
 **调用链说明：**
