@@ -2,8 +2,6 @@
 
 一个面向企业内部知识问答场景的**全栈 AI 应用**：**Java 业务后端 + Python AI 服务 + Vue3 前端 + Docker 部署**。支持文档上传解析、RBAC 权限管控、混合检索、RAG 流式问答、LangGraph Agent 编排、数据看板。
 
-> 在线演示：`<部署后填入你的域名或 IP>` （如未部署，请按「快速开始」本地启动）
-
 ---
 
 ## 一、项目亮点
@@ -209,8 +207,6 @@ ai/
 ### 智能问答（Agent 模式）
 
 ![智能问答（Agent 模式）](docs/screenshots/chat.jpg)
-
-> 更多截图（登录、数据看板）可放在 `docs/screenshots/` 下继续补充。
 
 ---
 
