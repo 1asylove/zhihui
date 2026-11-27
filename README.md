@@ -206,7 +206,11 @@ ai/
 
 ## 九、截图 / 演示
 
-> 建议补充 2–3 张系统截图（登录、问答、数据看板），放在 `docs/screenshots/` 下引用。
+### 智能问答（Agent 模式）
+
+![智能问答（Agent 模式）](docs/screenshots/chat.jpg)
+
+> 更多截图（登录、数据看板）可放在 `docs/screenshots/` 下继续补充。
 
 ---
 
